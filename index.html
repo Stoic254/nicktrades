@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nicktrades_1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #15171B;
+    --surface: #1D2025;
+    --surface-2: #23262C;
+    --gold: #C9A227;
+    --gold-soft: #E2C361;
+    --green: #3F8F6F;
+    --red: #B5483D;
+    --text: #EDE7D9;
+    --text-muted: #8C8A80;
+    --hairline: rgba(237,231,217,0.10);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display:flex;
+    justify-content:center;
+    padding: 56px 20px 80px;
+  }
+  .page{
+    width:100%;
+    max-width: 420px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .crest{
+    position:relative;
+    width:148px;
+    height:148px;
+    margin-bottom:28px;
+    opacity:0;
+    animation: rise 0.7s ease forwards;
+  }
+  .crest svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    animation: spin 90s linear infinite;
+  }
+  .avatar{
+    position:absolute;
+    inset:24px;
+    border-radius:50%;
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces', serif;
+    font-size: 34px;
+    font-weight:500;
+    color: var(--gold-soft);
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin: 0 0 6px;
+    text-align:center;
+    opacity:0;
+    animation: rise 0.7s ease 0.1s forwards;
+  }
+  .handle{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color: var(--gold-soft);
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    opacity:0;
+    animation: rise 0.7s ease 0.18s forwards;
+  }
+  .maxim{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight:400;
+    font-size:15px;
+    color: var(--text-muted);
+    text-align:center;
+    max-width: 300px;
+    line-height:1.6;
+    margin: 0 0 40px;
+    opacity:0;
+    animation: rise 0.7s ease 0.26s forwards;
+  }
+  .links{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .link{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    width:100%;
+    padding: 17px 20px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    text-decoration:none;
+    color: var(--text);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    opacity:0;
+    animation: rise 0.6s ease forwards;
+  }
+  .link:nth-child(1){animation-delay: 0.34s;}
+  .link:nth-child(2){animation-delay: 0.40s;}
+  .link:nth-child(3){animation-delay: 0.46s;}
+  .link:nth-child(4){animation-delay: 0.52s;}
+  .link:hover{
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    background: var(--surface-2);
+  }
+  .link .icon{
+    width:34px;
+    height:34px;
+    flex-shrink:0;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(201,162,39,0.12);
+  }
+  .link .icon svg{width:18px;height:18px;}
+  .link .body{flex:1; min-width:0;}
+  .link .label{
+    font-size:15px;
+    font-weight:500;
+    margin:0 0 2px;
+  }
+  .link .sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color: var(--text-muted);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .link .arrow{
+    color: var(--text-muted);
+    font-size:16px;
+    flex-shrink:0;
+  }
+  footer{
+    margin-top:48px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color: var(--text-muted);
+    opacity:0;
+    animation: rise 0.6s ease 0.6s forwards;
+  }
+  @keyframes rise{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .crest svg{animation:none;}
+    *{animation-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="crest">
+    <svg viewBox="0 0 148 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g id="wreath"></g>
+    </svg>
+    <div class="avatar">N</div>
+  </div>
+
+  <h1>nicktrades_1</h1>
+  <div class="handle">@nicktrades_1</div>
+  <p class="maxim">"Amor fati. Trade what you can control, accept what you cannot."</p>
+
+  <div class="links">
+    <a class="link" href="https://chat.whatsapp.com/IeZRr2wbUnd1JE3cKWXUL4" target="_blank" rel="noopener">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.06 4c-4.9 0-8.89 4-8.89 8.89 0 1.57.41 3.1 1.19 4.45L3 21l3.79-1.32a8.87 8.87 0 0 0 4.27 1.1h.01c4.9 0 8.89-4 8.89-8.89 0-2.38-.93-4.61-2.36-6.27zM12.06 19.2a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.81.98.94-2.74-.18-.28a7.36 7.36 0 0 1-1.13-3.96c0-4.07 3.31-7.39 7.39-7.39 1.97 0 3.82.77 5.22 2.16a7.33 7.33 0 0 1 2.16 5.23c0 4.07-3.31 7.4-7.39 7.4h-.15z" fill="#E2C361"/></svg>
+      </span>
+      <span class="body">
+        <p class="label">Join the mentorship group</p>
+        <p class="sub">WhatsApp — trade calls, Q&A, community</p>
+      </span>
+      <span class="arrow">&#8594;</span>
+    </a>
+
+    <a class="link" href="https://www.tiktok.com/@nicktrades_1?_r=1&_t=ZS-97eY08XWTVE" target="_blank" rel="noopener">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.6 5.82a4.28 4.28 0 0 1-2.93-1.17 4.32 4.32 0 0 1-1.34-2.9h-3.1v13.2a2.59 2.59 0 1 1-1.83-2.48V9.4a5.86 5.86 0 0 0-1.06-.1A5.9 5.9 0 1 0 12.23 15V9.14a7.3 7.3 0 0 0 4.37 1.45V7.5a4.3 4.3 0 0 1 0-.01v-1.67z" fill="#E2C361"/></svg>
+      </span>
+      <span class="body">
+        <p class="label">Watch the trades on TikTok</p>
+        <p class="sub">@nicktrades_1 — daily breakdowns</p>
+      </span>
+      <span class="arrow">&#8594;</span>
+    </a>
+
+    <a class="link" href="https://wa.me/254785650599?text=Hi%2C%20I%27m%20interested%20in%20a%20custom%20bot" target="_blank" rel="noopener">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 17V7a2 2 0 0 1 2-2h8l6 6v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" stroke="#E2C361" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 5v5h5" stroke="#E2C361" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 13l2 2 4-4" stroke="#E2C361" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="body">
+        <p class="label">DM for bots &amp; mentorship</p>
+        <p class="sub">WhatsApp — Digit Match, Over/Under, Rise &amp; Fall</p>
+      </span>
+      <span class="arrow">&#8594;</span>
+    </a>
+
+    <a class="link" href="https://t.me/derivtradernick" target="_blank" rel="noopener">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 4 3 11.2l5.6 1.9L19 6l-8.1 8 -.5 5.3L14 16l4.4 3.2L21 4Z" stroke="#E2C361" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="body">
+        <p class="label">Free signals channel</p>
+        <p class="sub">Telegram — entries, results, updates</p>
+      </span>
+      <span class="arrow">&#8594;</span>
+    </a>
+  </div>
+
+  <footer>discipline &gt; prediction</footer>
+</div>
+
+<script>
+(function(){
+  var ns = "http://www.w3.org/2000/svg";
+  var g = document.getElementById("wreath");
+  var cx = 74, cy = 74, radius = 64;
+  var count = 22;
+  for (var i = 0; i < count; i++){
+    var angle = (i / count) * Math.PI * 2;
+    var x = cx + radius * Math.cos(angle);
+    var y = cy + radius * Math.sin(angle);
+    var deg = (angle * 180 / Math.PI) + 90;
+    var up = i % 2 === 0;
+    var color = up ? "#3F8F6F" : "#B5483D";
+    var grp = document.createElementNS(ns, "g");
+    grp.setAttribute("transform", "translate(" + x.toFixed(2) + "," + y.toFixed(2) + ") rotate(" + deg.toFixed(1) + ")");
+    var wick = document.createElementNS(ns, "line");
+    wick.setAttribute("x1", "0"); wick.setAttribute("y1", "-7");
+    wick.setAttribute("x2", "0"); wick.setAttribute("y2", "7");
+    wick.setAttribute("stroke", color);
+    wick.setAttribute("stroke-width", "0.8");
+    wick.setAttribute("opacity", "0.85");
+    var body = document.createElementNS(ns, "rect");
+    body.setAttribute("x", "-2"); body.setAttribute("y", "-4");
+    body.setAttribute("width", "4"); body.setAttribute("height", "8");
+    body.setAttribute("rx", "0.8");
+    body.setAttribute("fill", color);
+    grp.appendChild(wick);
+    grp.appendChild(body);
+    g.appendChild(grp);
+  }
+})();
+</script>
+</body>
+</html>
